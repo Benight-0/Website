@@ -120,9 +120,10 @@ function transferPhoto(signal) {
   // Ease from the uncropped print to the close group framing.
   const timing = {duration: 840, easing:'cubic-bezier(.63,0,.18,1)',fill:'both'};
   shot.animate([{height:end.width*.75+'px'}, {height:end.height+'px'}], timing);
+  const crop = portrait.querySelector('img').getBoundingClientRect();
   shot.querySelector('img').style.height = 'auto';
   shot.querySelector('img').animate([
-    {width:'100%',left:'0%',top:'0px'}, {width:'150%',left:'-25%',top:-end.height*.45+'px'}
+    {width:'100%',left:'0%',top:'0px'}, {width:crop.width+'px',left:(crop.left-end.left)+'px',top:(crop.top-end.top)+'px'}
   ], timing);
   const dx = start.left + start.width/2 - end.left - end.width/2;
   const dy = start.top + start.height/2 - end.top - end.height/2;

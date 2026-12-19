@@ -93,10 +93,10 @@ html.in-transit { overflow: hidden; }
 }
 .photograph { aspect-ratio: 28 / 33; position: relative; overflow: clip; }
 .photograph.team-photo { aspect-ratio: 4 / 3; }
-.career .home-portrait.team-photo { aspect-ratio: 2 / 1; }
-.career .home-portrait.team-photo img { width: 150%; height: auto; left: -25%; top: -45%; }
-.profile .portrait.team-photo { aspect-ratio: 8 / 9; }
-.profile .portrait.team-photo img { width: 150%; left: -25%; }
+.career .home-portrait.team-photo { aspect-ratio: 2648 / 1866; }
+.career .home-portrait.team-photo img { width: 151.05740181%; height: auto; left: -25.83081571%; top: -31.99356913%; }
+.profile .portrait.team-photo { aspect-ratio: 2664 / 2502; }
+.profile .portrait.team-photo img { width: 150.15015015%; height: auto; left: -25.07507508%; top: 0.00000000%; }
 .print .photograph { margin: var(--border) var(--border) 0; }
 .photograph img {
   position: absolute;
