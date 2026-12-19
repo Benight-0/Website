@@ -1,0 +1,477 @@
+/* Keep the grid registered while the lens moves over it. */
+html:has(.studio.front:not([hidden])) {overscroll-behavior-x:contain}
+.studio.front {
+  --ink-blue: #143570;
+  --chalk: #f7f7f0;
+  --guide: #afd9ff;
+  --graphite: #ffe885;
+  /* Torn edges on the pose controls and the static bag insert. */
+  --slip: polygon(
+    .4% 2%,5% 0,9% 2%,13% 1%,23% 2%,30% .5%,37% 2%,39% 0,48% 1.5%,56% 0,65% 1%,
+    69% .4%,74% 2%,82% .5%,89% 1.6%,98% .2%,99.6% 3%,100% 21%,99.6% 40%,100% 54%,99.4% 64%,
+    100% 97%,96% 96%,94% 99%,89% 97%,87% 100%,82% 96%,79% 98%,74% 97%,68% 99%,65% 96%,
+    58% 100%,51% 97%,47% 99%,44% 97%,41% 100%,36% 96%,34% 98%,32% 97%,26% 99%,23% 96%,
+    21% 98%,15% 96%,12% 99%,7% 97%,5% 100%,.5% 97%,0 76%,.5% 65%,0 43%,.4% 24%,0 16%);
+  --hand:var(--type);
+  font-family:var(--type);
+  --header-h: clamp(68px,10svh,114px);
+  --page-h: 100dvh;
+  --run: 94svh;
+  --model-h: min(85svh, 142vw, 1190px);
+  color: var(--chalk);
+  background: var(--ink-blue);
+  overflow: clip;
+}
+.studio.front::before { display:none; }
+.front .creative-header {
+  position:sticky;
+  top:0;
+  z-index:7;
+  height:var(--header-h);
+  min-height:0;
+  width:91%;
+  pointer-events:none;
+  font-size:clamp(15px,1.3vw,19px);
+}
+.front .creative-header a { pointer-events:auto; }
+.front .creative-header .byline { font:400 clamp(21px,1.87vw,34px)/1 var(--type);transform:none; }
+.scrapbook {
+  width:100%;
+  margin-top:calc(-1 * var(--header-h));
+  height:calc(var(--page-h) + var(--run));
+}
+.draft-title {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+.draft-sheet {
+  touch-action:pan-y pinch-zoom;
+  position:sticky;
+  inset-block-start:0;
+  height:var(--page-h);
+  overflow:clip;
+  isolation:isolate;
+  background: url('assets/art/graph.svg') center, var(--stock) center, var(--ink-blue);
+  background-blend-mode:normal,multiply,normal;
+  color:var(--chalk);
+}
+.draft-sheet::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url('assets/art/graph.svg') center,radial-gradient(ellipse 41% 78% at 50% 46%,#67b6ff40,transparent 92%);
+}
+.draft-sheet::after {
+  content:"";position:absolute;pointer-events:none;
+  inset:var(--header-h) 3.85vw;
+  border-block:1px solid #b7e0ff63;
+  background:linear-gradient(var(--guide),var(--guide)) left top/15px 1px no-repeat,
+             linear-gradient(var(--guide),var(--guide)) right top/15px 1px no-repeat,
+             linear-gradient(var(--guide),var(--guide)) left bottom/15px 1px no-repeat,
+             linear-gradient(var(--guide),var(--guide)) right bottom/15px 1px no-repeat;
+  opacity:.78;
+}
+.studio:is(.inspecting,.returning) .draft-sheet::after {display:none}
+.plate {
+  height:var(--model-h);
+  width:calc(var(--model-h) * .6);
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+/* The centre of this sheet is the lens axis at every aspect ratio. */
+.render-bed,.blueprint,.leaders,.notes,.shoot {position:absolute;inset:0;width:100%;height:100%}
+.render-bed {overflow:hidden;pointer-events:none}
+.blueprint {display:block;opacity:0;touch-action:pan-y pinch-zoom}
+.ready-3d .blueprint {opacity:1;pointer-events:auto}
+.cutout {
+  position:absolute;left:50%;top:50%;width:auto;height:var(--model-h);
+  transform:translate(-50%,-50%);
+}
+.ready-3d .cutout {visibility:hidden}
+.turning .blueprint {cursor:grabbing}
+.draft-sheet:not(.adjusting) {user-select:none}
+.studio:not(.inspecting,.returning) .close-view .render-bed {
+  mask-image:linear-gradient(to top, transparent calc(var(--header-h) * .55), black calc(var(--header-h) * 1.45));
+}
+.studio:not(.inspecting) .cutout {pointer-events:auto;user-select:none;-webkit-user-drag:none}
+.construction {
+  position:absolute;
+  height:100%;
+  width:300%;
+  left:-100%;
+  top:0;
+  stroke:var(--guide);
+  stroke-width:1.34;
+  overflow:visible;
+}
+.datum { opacity:.52; }
+.ticks { opacity:.56; }
+.compass { opacity:.5; stroke-width:2; }
+.guides { opacity:.41; }
+.guides path, .compass [pathLength] { stroke-dasharray:1; stroke-dashoffset:1; }
+.front .draft-footer {
+  position:absolute;
+  inset:auto 4.5% 0;
+  display:flex;
+  height:var(--header-h);
+  align-items:center;
+  justify-content:space-between;
+  font:400 clamp(14px,1.12vw,18px)/1 var(--type);
+  pointer-events:none;
+}
+.navigation-tools {display:flex;align-items:center;gap:clamp(15px,1.9vw,34px);margin-left:auto}
+.draft-footer .replay, .navigation-tools button {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  padding:0;
+  pointer-events:auto;
+}
+/* The arrows use local symbols so the diagram needs only the typewriter font. */
+.front .creative-header a span {font-family:'Segoe UI Symbol',sans-serif}
+.draft-footer .replay > span:first-child, .navigation-tools span:first-child {
+  display:block;
+  font:400 25px/1 'Segoe UI Symbol',sans-serif;
+  margin-top:-4px;
+}
+.navigation-tools button:hover, .draft-footer .replay:hover { color:var(--graphite); }
+
+/* Camera settings occupy the existing footer while the figure is posed. */
+.angle-actions button:hover {color:var(--graphite)}
+.adjusting .draft-footer,.front:has(.adjusting) .byline {visibility:hidden}
+.adjusting .blueprint {touch-action:none;cursor:grab}
+.adjusting.dragging .blueprint {cursor:grabbing}
+.adjusting .leaders path.hit {pointer-events:none}
+.adjusting {
+  --tools-h:var(--header-h);
+  --reserve:max(0px,var(--tools-h) - var(--header-h));
+  --fit:min(var(--model-h),calc(100svh - var(--header-h) - var(--tools-h) + 5svh));
+}
+.draft-sheet.adjusting::after {bottom:var(--tools-h)}
+#angle-tools {
+  position:absolute;inset:auto 4.5% 0;display:grid;z-index:3;align-items:center;
+  grid-template-columns:1fr 1fr auto;column-gap:clamp(20px,3.5vw,72px);
+  height:var(--tools-h);font:400 clamp(14px,1.15vw,18px)/1.25 var(--type);
+}
+.pose-picker {
+  position:absolute;bottom:calc(var(--page-h) - var(--header-h));height:var(--header-h);
+  left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:26px;white-space:nowrap;
+}
+.pose-buttons {display:flex;gap:clamp(4px,.8vw,16px)}
+.pose-buttons button,#pose-select {
+  color:var(--chalk);padding:4px 14px;min-height:44px;
+  font:400 clamp(16px,1.35vw,22px)/1.1 var(--type);
+}
+.pose-buttons button:hover {color:var(--graphite)}
+.pose-buttons button[aria-pressed=true],#pose-select {
+  color:var(--coal);background:var(--graphite) var(--stock);background-blend-mode:multiply;
+  clip-path:var(--slip);transform:rotate(-2deg);
+}
+.pose-buttons button[aria-pressed=true]:focus-visible,#pose-select:focus-visible {
+  outline:2px dashed var(--coal);outline-offset:-6px;
+}
+#pose-select {display:none;cursor:pointer;border:0;width:122px;padding:4px 7px}
+#pose-select option {background:var(--chalk);color:var(--coal);font:16px var(--type)}
+.angle-hint {color:var(--guide);font-size:.92em}
+@media(max-width:980px){.angle-hint {display:none}}
+@media(max-width:700px){
+  .pose-buttons {display:none}
+  #pose-select {display:block}
+  .pose-picker {left:45%}
+}
+@media(max-width:409px){
+  .front:has(.adjusting) .creative-header {font-size:clamp(12px,3.85vw,15px)}
+  #pose-select {width:clamp(98px,29vw,118px);font-size:clamp(13px,3.6vw,17px)}
+  .pose-picker {left:42%}
+}
+.angle-wait {margin:0;grid-column:1/-1;text-align:center}
+.ready-3d .angle-wait,.draft-sheet:not(.ready-3d) #angle-tools > :not(.angle-wait) {display:none}
+.angle-adjust,.angle-actions {display:flex;align-items:center;gap:clamp(12px,1.2vw,25px);min-width:0}
+.angle-adjust output {color:var(--graphite);min-width:10ch;white-space:nowrap}
+.angle-adjust input {
+  appearance:none;flex:1;width:0;min-width:0;height:40px;cursor:ew-resize;touch-action:none;
+  background:transparent;color:var(--graphite);margin:0;
+}
+.angle-adjust input::-webkit-slider-runnable-track {height:2px;background:var(--guide)}
+.angle-adjust input::-moz-range-track {height:2px;background:var(--guide)}
+.angle-adjust input::-webkit-slider-thumb {
+  appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-7.5px;
+  border:3px solid var(--ink-blue);box-shadow:0 0 0 1px var(--graphite);background:var(--graphite);
+}
+.angle-adjust input::-moz-range-thumb {
+  width:11px;height:11px;border-radius:50%;border:3px solid var(--ink-blue);
+  box-shadow:0 0 0 1px var(--graphite);background:var(--graphite);
+}
+.angle-actions {gap:clamp(18px,2vw,38px)}
+.angle-actions button {position:relative;padding:0;min-height:44px;white-space:nowrap}
+.angle-actions .angle-copy {min-width:9ch}
+.angle-actions .angle-done {
+  font:400 18px/1 var(--type);padding:0 22px;isolation:isolate;color:var(--coal);transform:rotate(-2deg);
+}
+.angle-done::before {
+  content:'';position:absolute;z-index:-1;inset:2px 0;clip-path:var(--slip);
+  background:var(--graphite) var(--stock);background-blend-mode:multiply;
+}
+.angle-done:hover::before {background-color:white}
+.angle-link {
+  position:absolute;right:0;bottom:100%;width:min(100%,440px);font:15px/1.4 var(--type);
+  border:1px solid var(--chalk);padding:9px;background:var(--chalk);color:var(--coal);
+}
+.adjusting .render-bed,.adjusting .notes {height:calc(100% - var(--reserve,0px))}
+.adjusting .plate {top:calc((100% - var(--reserve,0px))/2);height:var(--fit,var(--model-h));width:calc(var(--fit,var(--model-h)) * .6)}
+.adjusting .cutout {height:var(--fit,var(--model-h))}
+@media(max-width:979px) {
+  .adjusting {--tools-h:102px}
+  #angle-tools {grid-template-columns:1fr 1fr;align-content:center;column-gap:24px}
+  .angle-actions {grid-column:1/-1;justify-content:center;gap:38px}
+}
+@media(max-width:600px) {
+  .replay-full {display:none}
+  .adjusting {--tools-h:140px}
+  #angle-tools {grid-template-columns:1fr;inset-inline:6%}
+  .angle-adjust output {text-align:right}
+  .angle-actions {justify-content:space-between;gap:8px}
+}
+@media(max-width:435px) {
+  .front .draft-footer .replay > span:last-child {position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+  .front .draft-footer .replay {min-width:44px}
+}
+@media(max-height:550px) and (min-aspect-ratio:11/10) {
+  .adjusting {--tools-h:94px}
+  #angle-tools {grid-template-columns:1fr 1fr;align-content:center;font-size:13px;column-gap:20px}
+  .angle-adjust {gap:6px}
+  .angle-actions {grid-column:1/-1;justify-content:center;gap:32px}
+  .angle-hint {display:none}
+}
+
+/* The call-outs are projections of the wearable objects. The measurements
+   are the local bounds of each mesh, excluding the camera's sling. */
+.notes,.shoot,.leaders,.burst,.erasing {pointer-events:none}
+.notes,.erasing {
+  --edge:max(4.5vw,calc(50vw - min(79svh,910px)));
+  --column:min(30.7vw,53svh,599px);
+  --letter:clamp(17px,min(2.02vw,3.35svh),40px);
+  --step:calc((100% - 2 * var(--header-h)) / 4);
+}
+.note-link {
+  --height:15.3svh;
+  --width:min(12vw,19svh,236px);
+  --size:min(var(--height),200px);
+  --gap:min(2.3vw,3.7svh);
+  position:absolute;z-index:2;pointer-events:auto;
+  display:flex;align-items:center;gap:var(--gap);
+  left:var(--edge);width:var(--column);height:var(--step);
+  top:calc(var(--header-h) + var(--row) * var(--step));
+  white-space:nowrap;isolation:isolate;
+  font:400 var(--letter)/1.08 var(--type);text-shadow:0 1px 2px #07193588;
+  transition:color .18s ease,opacity .25s;
+}
+[data-object="Backpack"] {--row:0}
+[data-object="MacBook"] {--row:1;--height:13.5svh}
+[data-object="DS"] {--row:2;--height:14.4svh}
+[data-object="Paddle"] {--row:3}
+[data-object="Headphones"],[data-object="Notebook"],[data-object="Camera"] {
+  flex-direction:row-reverse;text-align:right;left:auto;right:var(--edge);
+  --width:min(12.9vw,21svh,255px);
+  --step:calc((100% - 2 * var(--header-h)) / 3);
+  --height:18.4svh;
+}
+[data-object="Headphones"] {--row:0}
+[data-object="Notebook"] {--row:1}
+[data-object="Camera"] {--row:2;--height:16svh}
+.study {
+  position:relative;display:grid;place-items:center;
+  width:var(--width);height:var(--size);flex-shrink:0;
+}
+.study img {
+  display:block;width:100%;height:100%;min-height:0;min-width:0;
+  object-fit:contain;user-select:none;pointer-events:none;
+  transition:filter .25s,transform .36s cubic-bezier(.2,1.6,.4,1);
+}
+.study::before,.study::after {
+  content:"";position:absolute;z-index:-1;opacity:.53;
+  background:repeating-linear-gradient(90deg,var(--guide) 0 6px,transparent 6px 10px,var(--guide) 10px 11px,transparent 11px 15px);
+  top:50%;left:0;right:0;height:1px;
+}
+.study::after {
+  top:-6%;height:112%;left:50%;width:1px;
+  background:repeating-linear-gradient(var(--guide) 0 6px,transparent 6px 10px,var(--guide) 10px 11px,transparent 11px 15px);
+}
+.measure {
+  color:var(--guide);position:absolute;display:flex;align-items:center;
+  gap:5px;font-size:clamp(10px,min(.85vw,1.38svh),15px);letter-spacing:.02em;
+}
+.measure::before,.measure::after {
+  content:"";flex:1;height:8px;
+  background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;
+  border-left:1px solid;transform:skew(-26deg)
+}
+.measure::after {border-left:none;border-right:1px solid}
+.across {width:90%;left:5%;top:calc(100% + .72em)}
+.along {width:var(--size);left:4%;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+[data-object="Notebook"] .along {left:96%;transform:translate(-50%,-50%) rotate(90deg)}
+.caption {position:relative;padding-top:.74em}
+.caption small {
+  position:absolute;top:-.08em;left:0;display:flex;align-items:center;
+  color:var(--guide);font-size:clamp(11px,.48em,19px);letter-spacing:.09em;
+  text-transform:uppercase;transition:color .2s;
+}
+.caption small::before {
+  position:absolute;content:"";right:115%;height:1px;width:calc(var(--gap) + var(--width) * .12);
+  transform-origin:right top;transform:skewY(-21deg);background:currentColor;
+}
+.caption small::after {
+  position:absolute;content:"";width:4px;height:4px;border-radius:100%;
+  right:calc(115% + var(--gap) + var(--width) * .12 - 2px);
+  transform:translateY(calc((var(--gap) + var(--width) * .12) * .384));background:currentColor;
+}
+:is([data-object="Headphones"],[data-object="Notebook"],[data-object="Camera"]) .caption small {
+  left:auto;right:0;flex-direction:row-reverse;
+}
+:is([data-object="Headphones"],[data-object="Notebook"],[data-object="Camera"]) .caption small::before {
+  left:115%;right:auto;transform-origin:left;transform:skewY(21deg);
+}
+:is([data-object="Headphones"],[data-object="Notebook"],[data-object="Camera"]) .caption small::after {
+  left:calc(115% + var(--gap) + var(--width) * .12 - 2px);right:auto;
+}
+.studio .note-link:is(.active,:hover,:focus-visible),
+.studio .note-link:is(.active,:hover,:focus-visible) :is(small,.measure) {color:var(--graphite)}
+.note-link:is(.active,:hover,:focus-visible) img {
+  transform:scale(1.075);
+  filter:brightness(1.35) drop-shadow(0 0 7px #7fc4ff70);
+}
+.notes:has(.active) .note-link:not(.active,:hover) {opacity:.57}
+.leaders {overflow:visible}
+.leaders > g {opacity:0;transition:opacity .15s; color:var(--graphite)}
+.leaders > g.active,.in-bag .leaders > g {opacity:1}
+.leaders path {fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.leaders circle {fill:var(--ink-blue);stroke:currentColor;stroke-width:1.35}
+.leaders circle.dot {fill:currentColor;stroke:none}
+.leaders .hit {pointer-events:none;stroke:transparent;stroke-width:22;cursor:pointer}
+.leaders .active .hit {pointer-events:stroke}
+.in-bag .leaders > g:not(.active) {color:var(--chalk);opacity:.7}
+.in-bag .leaders .hit {pointer-events:none}
+.sheet-status {position:absolute;bottom:7.1%;width:100%;margin:0;text-align:center;font:16px/1.25 var(--type);pointer-events:none}
+.sheet-status:empty {display:none}
+.front.inspecting .creative-header,.front.returning .creative-header {visibility:hidden}
+.front.inspecting .draft-footer,.front.returning .draft-footer {visibility:hidden}
+.front.inspecting .scrapbook {overscroll-behavior-y:none}
+.front.inspecting .plate,.front.returning .plate {opacity:0}
+.plate {transition:opacity .38s}
+.shoot,.sheet-status {text-shadow:0 1px 5px #0a1845,0 1px 16px #12244e}
+.shoot button {
+  display:flex;gap:9px;align-items:center;pointer-events:auto;
+  font:400 clamp(15px,1.3vw,19px)/1 var(--type);height:var(--header-h);
+  position:absolute;left:4.5%;padding:0;text-shadow:inherit;
+}
+.shoot button:hover {color:var(--graphite)}
+.shoot button span {font-size:1.45em;position:relative;top:-2px}
+.shoot .into-bag {bottom:0}
+.shoot .pull-back {top:0}
+.shoot .destination {
+  position:absolute;bottom:6.3%;left:50%;transform:translateX(-50%);
+  font:400 clamp(20px,min(2.45vw,4.2svh),38px)/1.15 var(--type);white-space:nowrap;
+  min-height:48px;display:flex;align-items:center;gap:.42em;
+  pointer-events:auto;color:var(--chalk);
+}
+.destination::after {
+  content:"";position:absolute;inset:auto 0 -.08em;height:.15em;
+  background:var(--guide);mask:url(assets/art/scratch.svg) center/100% 100%;
+}
+.shoot .destination:hover,.shoot .destination:focus-visible {color:var(--graphite)}
+.shoot .destination:hover::after {background:currentColor}
+.destination b {font-weight:400;font-size:.85em}
+.inspection-fallback .cutout {height:auto;width:min(100vw,99svh)}
+.inspection-fallback.quick-print .cutout {object-fit:contain;width:min(66vw,59svh);height:min(66vw,59svh)}
+.inspection-fallback.in-bag .cutout {width:min(100vw,76svh);clip-path:var(--slip)}
+.inspection-fallback:not(.in-bag) .cutout {cursor:pointer;pointer-events:auto}
+.inspection-fallback .leaders {display:none}
+.in-bag .note-link:not([data-object="DS"],[data-object="Paddle"],[data-object="MacBook"]) {display:none}
+.in-bag .note-link {width:fit-content;top:29%;transform:translateY(-50%);height:auto;min-height:48px}
+.in-bag .study,.in-bag small {display:none}
+.in-bag .caption {padding:0}
+.in-bag [data-object="DS"] {top:57%}
+.in-bag [data-object="Paddle"] {top:42%;left:auto;right:var(--edge)}
+.in-bag .note-link {font-size:clamp(23px,2.65vw,45px)}
+.burst {position:absolute;width:240px;height:240px;overflow:visible;transform:translate(-50%,-50%)}
+.erasing {position:absolute;inset:0;overflow:hidden}
+.erasing .note-link {pointer-events:none}
+.strike {position:absolute;inset:-2% -5%;width:110%;height:104%;overflow:visible}
+.strike path {stroke:var(--chalk);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;fill:none}
+
+@media(max-aspect-ratio:6/5),(max-width:850px) {
+  .studio.front {--model-h:min(85svh,134vw)}
+  .notes,.erasing {--column:26vw;--edge:3vw;--letter:clamp(16px,2.3vw,24px)}
+  .notes .note-link,.erasing .note-link {
+    --width:min(16vw,18svh);--size:min(13svh,20vw);
+    flex-direction:column;justify-content:center;gap:min(1.5svh,13px);
+  }
+  .note-link:is([data-object="Headphones"],[data-object="Notebook"],[data-object="Camera"]) {
+    --size:min(15svh,22vw);--width:min(18.6vw,21svh);
+  }
+  .note-link .caption {padding-top:0}
+  .note-link .caption small,.note-link .measure {display:none}
+  /* In the pose editor, leave a full line of type and a gap between
+     drawings even when the controls take up three rows. */
+  .adjusting .notes .study {max-height:calc(100% - 1.2em - min(1.5svh,13px) - 12px)}
+  .draft-sheet:not(.in-bag) .study {
+    transform:scale(calc(1 - .12 * var(--near,0)));transform-origin:left center;
+  }
+  .draft-sheet :is([data-object="Headphones"],[data-object="Notebook"],[data-object="Camera"]) .study {
+    transform-origin:right center;
+  }
+  .in-bag [data-object="MacBook"] {left:5%;top:17%}
+  .in-bag [data-object="DS"] {left:6%;top:83%}
+  .in-bag [data-object="Paddle"] {right:6%;top:80%}
+}
+@media(max-width:780px) {
+  .front .navigation-tools {gap:9px}
+  .front .navigation-tools button {flex-direction:column;gap:1px;justify-content:center;min-width:44px}
+  .front .navigation-tools span:first-child {font-size:22px}
+}
+@media(max-width:600px) {
+  .studio.front {--model-h:min(75svh,130vw);--header-h:clamp(54px,9svh,86px)}
+  .front .creative-header {width:92%;font-size:clamp(12px,3vw,15px)}
+  .front .creative-header .byline {font-size:clamp(14px,4vw,22px)}
+  .front .creative-header a {gap:4px}
+  .front .creative-header a span {font-size:16px}
+  .notes,.erasing {--column:26.5vw;--edge:2vw;--letter:clamp(12px,3.7vw,19px)}
+  .notes .note-link,.erasing .note-link {--width:20.5vw;--size:min(11.5svh,23vw)}
+  .note-link[data-object="Camera"] .caption {font-size:.91em;letter-spacing:-.035em}
+  .leaders path {stroke-width:1.12}
+  .front .draft-footer {inset-inline:4%;font-size:clamp(11px,3.2vw,14px)}
+  .draft-footer .replay {gap:6px}
+  .shoot .destination {bottom:13%}
+  .shoot .into-bag {left:50%;transform:translateX(-50%)}
+  .sheet-status {font-size:14px}
+  .in-bag .note-link {font-size:clamp(17px,5.5vw,26px)}
+  .in-bag [data-object="MacBook"] {top:21%}
+  .in-bag [data-object="DS"] {top:79%}
+}
+@media(max-height:580px) and (min-aspect-ratio:11/10) {
+  .studio.front {--model-h:min(81svh,calc(110svh - 123px));--header-h:48px}
+  .front .creative-header .byline {font-size:19px}
+  .front .creative-header,.front .draft-footer,.shoot button {font-size:13px}
+  .notes,.erasing {--edge:4.5vw;--column:32vw;--letter:min(2.2vw,4.3svh)}
+  .notes .note-link,.erasing .note-link {
+    --width:min(10vw,16svh);--size:13svh;
+    flex-direction:row;justify-content:flex-start;gap:2vw;
+  }
+  .notes [data-object="Headphones"],.notes [data-object="Notebook"],.notes [data-object="Camera"],
+  .erasing [data-object="Headphones"],.erasing [data-object="Notebook"],.erasing [data-object="Camera"] {
+    flex-direction:row-reverse;--size:16svh;
+  }
+  .caption {padding-top:0}
+  .caption small,.measure {display:none}
+  .adjusting .notes .study {max-height:calc(100% - 8px)}
+  .shoot .destination {bottom:3%;font-size:18px;min-height:34px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .front .draft-footer .replay {display:none}
+  .note-link,.plate,.study img,.leaders > g {transition:none}
+}

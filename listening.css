@@ -1,0 +1,223 @@
+/* Two sides of one sleeve. Only the pressing and its own printed label turn. */
+.studio[data-section=music] {
+  --black:#16131f;
+  --pop:#ff8bc5;
+  --lemon:#fff034;
+  background:#ff96bf;
+  color:var(--black);
+}
+.studio[data-section=music] .creative-header { position:relative; z-index:1; border-bottom:2px solid; }
+.listening { font:500 18px/1.3 var(--display); }
+.deck {
+  min-height:calc(100dvh - var(--top));
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr auto;
+  align-items:center;
+}
+.crates {
+  padding:clamp(24px,4svh,68px) 2.5vw clamp(28px,5svh,80px) var(--gutter);
+  min-width:0;
+}
+.crate-mast,.crate-titles,.track-list a,.now-strip,.track-list a > span,.timeline-control {
+  display:flex;
+  align-items:center;
+}
+.crate-mast,.crate-titles,.track-list a { justify-content:space-between; gap:16px; }
+.crate-mast {
+  font-size:clamp(13px,1.2vw,16px);
+  font-weight:700;
+  letter-spacing:.095em;
+  text-transform:uppercase;
+}
+.radio-sign { display:flex; align-items:center; gap:12px; }
+.radio-sign i {
+  width:27px; height:27px; display:block; background:var(--black);
+  clip-path:polygon(0 40%,9% 40%,9% 60%,0 60%,0 40%,19% 40%,19% 20%,28% 20%,28% 80%,19% 80%,19% 40%,38% 40%,38% 0,47% 0,47% 100%,38% 100%,38% 40%,57% 40%,57% 24%,66% 24%,66% 76%,57% 76%,57% 40%,76% 40%,76% 8%,85% 8%,85% 92%,76% 92%,76% 40%,94% 40%,94% 31%,100% 31%,100% 68%,94% 68%,94% 40%);
+}
+.crate-titles { padding:20px 0 32px; }
+.crates h2 {
+  font:400 clamp(68px,min(9.6vw,15vh),168px)/1.12 Anton,sans-serif;
+  letter-spacing:-.038em;
+  text-transform:uppercase;
+  color:var(--lemon);
+  -webkit-text-stroke:.044em var(--black);
+  paint-order:stroke fill;
+  text-shadow:.052em .052em var(--black);
+  overflow-wrap:anywhere;
+}
+.browsing .crate-titles { align-items:start; flex-direction:column-reverse; }
+.browsing h2 { font-size:clamp(44px,6.5vw,94px); }
+.crates .list-spotify { font-size:16px; font-weight:700; text-decoration:underline; }
+.crates .list-spotify { display:inline-block; margin-top:16px; }
+.track-list {
+  max-height:max(330px,46dvh);
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  border-bottom:2px solid;
+}
+.track-list a {
+  min-height:78px;
+  border-top:2px solid;
+  padding:clamp(10px,1.7svh,18px) 12px clamp(10px,1.7svh,18px) 2px;
+  transition:background-color .2s,padding-left .2s;
+}
+.track-list a:hover,.track-list a:focus-visible { background:var(--lemon); padding-left:12px; }
+.studio .track-list a:focus-visible { outline-offset:-4px; }
+.track-list img {
+  display:block; width:clamp(62px,min(6.5vw,9.5svh),96px); height:auto;
+  box-shadow:3px 3px var(--black);
+  border:2px solid var(--black);
+}
+.track-list a > span:nth-child(2) { flex:1; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; }
+.track-list strong { font:700 clamp(22px,2.3vw,34px)/1.08 var(--display); letter-spacing:-.055em; overflow-wrap:anywhere; }
+.track-list small { font-size:14px; font-weight:600; }
+.track-list > small { display:block; padding-bottom:12px; text-transform:uppercase; letter-spacing:.07em; }
+.listen-action { font-size:34px; font-weight:600; }
+.browsing .listen-action { font-size:15px; }
+.browsing strong { font-size:clamp(18px,1.6vw,23px); letter-spacing:-.03em; }
+.track-number { font-size:15px; align-self:flex-start; padding-top:3px; }
+.pressing {
+  position:relative; align-self:stretch; display:grid; place-items:center;
+  padding:24px 1.5vw;
+  isolation:isolate;
+}
+.pressing::before {
+  content:''; position:absolute; inset:0 0 0 -10%; z-index:-2;
+  background:radial-gradient(#bf346e 22%, transparent 26%) 0 0 /8px 8px;
+  opacity:.55;
+  mask-image:radial-gradient(ellipse 49% 54%,black 50%,transparent 100%);
+}
+.vinyl-stage {
+  aspect-ratio:1; width:min(100%,67svh); position:relative; display:grid; place-items:center;
+}
+.record,.cover-link,.glints,.record-print { grid-area:1/1; width:100%; aspect-ratio:1; }
+.record {
+  display:grid; place-items:center; isolation:isolate; position:relative;
+  overflow:clip; background:var(--black); border-radius:50%; border:3px solid var(--black);
+  box-shadow:.65vw .95vw 0 #e94575,0 0 0 2px #2b1530;
+}
+.record::after {
+  content:''; position:absolute; inset:0; border-radius:50%;
+  background:conic-gradient(from -28deg,transparent 0deg,#d4c6ff60 12deg,#b9d7fe15 25deg,transparent 53deg,
+      transparent 82deg,#ff77a611 110deg,#fff7da44 121deg,transparent 140deg,
+      transparent 180deg,#c1bcff36 193deg,transparent 223deg,transparent 260deg,#ffe3cc40 297deg,transparent 315deg);
+  mask:radial-gradient(circle,transparent 30%,#000 31%);
+}
+.record-print {
+  border-radius:50%;
+  background:
+    radial-gradient(circle,transparent 0 41%,#0a0914aa 41.3% 41.9%,transparent 42.2% 50%,#080611aa 50.4% 51%,transparent 51.3% 61%,#0d0a18cb 61.3% 62%,transparent 62.2%),
+    repeating-radial-gradient(circle,#1a1624 0 1.5px,#3b3347 2px,#0c0c11 3px,#3b3044 4px);
+  box-shadow:inset 0 0 0 4px #0d0a13,inset 0 0 0 5px #4c4259;
+}
+.center-art {
+  grid-area:1/1; width:42%; aspect-ratio:1; position:relative; border-radius:50%;
+  background:var(--lemon); border:2px solid #171324; box-shadow:0 0 0 .6vw #100c18;
+  display:grid; place-items:center;
+}
+.center-art::before {
+  content:''; width:88%; aspect-ratio:1;
+  background:repeating-conic-gradient(#f95326 0 7deg,transparent 7deg 15deg);
+  border-radius:50%;
+}
+.center-art::after {
+  position:absolute; content:''; inset:39%; border-radius:50%;
+  background:radial-gradient(circle,#181728 0 25%,#ff99cb 26% 100%); border:2px solid #16131f;
+}
+.site-loop .center-art { background:var(--lemon) url(assets/art/paper-route.svg) center /cover; }
+.site-loop .center-art::before,.site-loop .center-art::after { display:none; }
+.cover-link { z-index:1; width:35%; border-radius:8px; box-shadow:0 0 0 6px var(--black); }
+.live-cover { display:block; height:100%; width:100%; object-fit:contain; border-radius:inherit; }
+.glints { fill:white; stroke:var(--black); stroke-width:2.2; z-index:2; pointer-events:none; }
+.now-strip {
+  grid-column:1/-1; align-self:end; min-height:clamp(108px,15svh,156px);
+  display:grid; grid-template-columns:minmax(220px,1fr) 1.25fr minmax(190px,auto); gap:4vw;
+  color:white; background:var(--black); padding:22px var(--gutter);
+}
+.track { display:grid; justify-items:start; gap:2px; overflow-wrap:anywhere; }
+.deck-label { font:700 11px/1.4 var(--display); text-transform:uppercase; letter-spacing:.16em; color:#f8a3c9; }
+.track-name { font:700 clamp(19px,1.8vw,26px)/1.2 var(--display); letter-spacing:-.035em; }
+.track-artist { color:#d6d2df; font:400 16px/1.35 var(--text); }
+.timeline-control { gap:14px; font-size:14px; font-variant-numeric:tabular-nums; }
+.playhead {
+  width:100%; height:6px; border:0; background:#514961; accent-color:var(--lemon); border-radius:5px;
+  overflow:hidden; appearance:none;
+}
+.playhead::-webkit-progress-bar { background:#514961; }
+.playhead::-webkit-progress-value { background:var(--lemon); }
+.playhead::-moz-progress-bar { background:var(--lemon); }
+.studio .deck .beat,.now-strip .spotify {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  border-radius:48px; font:700 16px/1 var(--display); padding:16px 24px;
+  color:var(--black); background:var(--lemon); justify-self:end;
+}
+.now-strip .spotify { background:white; gap:6px; }
+.spotify img { width:82px; }
+.beat span { width:12px; height:14px; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%); }
+.site-loop .beat span { clip-path:none; width:12px; height:12px; }
+.studio .deck .beat:hover,.now-strip .spotify:hover { background:var(--pop); }
+.studio .deck :is(.beat,.spotify):focus-visible { outline-color:white; }
+@media (prefers-reduced-motion:no-preference) {
+  .record-print,.center-art { animation:side-a 12s linear infinite; }
+  .playing :is(.record-print,.center-art) { animation-duration:5s; }
+  .glints use { transform-origin:center; transform-box:fill-box; animation:shine 2.4s ease-in-out infinite alternate; }
+  .glints g:nth-of-type(even) use { animation-delay:-1.7s; }
+}
+@keyframes side-a { to { transform:rotate(360deg); } }
+@keyframes shine { 0%,33% { transform:scale(.66); } 75%,100% { transform:scale(1); } }
+@media (max-width:850px) {
+  .now-strip { grid-template-columns:1fr auto; gap:14px 20px; }
+  .timeline-control { grid-area:2/1/3/-1; }
+}
+@media (max-width:680px) {
+  .deck { grid-template-columns:1fr; grid-template-rows:auto auto 1fr; align-items:start; }
+  .pressing { grid-area:1/1; padding:16px; }
+  .vinyl-stage { width:min(64vw,31svh); }
+  .crates { padding:12px var(--gutter) 24px; }
+  .crate-titles { padding:10px 0 18px; }
+  .crates h2,.browsing h2 { font-size:clamp(40px,11.5vw,62px); }
+  .browsing .crate-titles { gap:10px; }
+  .radio-sign i { width:20px; height:20px; }
+  .track-list { max-height:max(260px,44svh); }
+  .track-list img { width:52px; }
+  .track-list a { padding-block:10px; min-height:68px; gap:12px; }
+  .track-list small { font-size:13px; }
+  .now-strip { padding:17px var(--gutter); gap:12px; }
+  .studio .deck .beat,.now-strip .spotify { font-size:14px; padding:14px; gap:6px; }
+  .spotify img { width:65px; }
+  .track-artist { font-size:14px; }
+  .timeline-control { font-size:12px; gap:8px; }
+  .cover-link { border-radius:4px; box-shadow:0 0 0 3px var(--black); }
+}
+@media (max-width:360px) {
+  .now-strip { padding-inline:14px; }
+  .studio .deck .beat,.now-strip .spotify { font-size:13px; padding:12px 9px; gap:4px; }
+  .track-name { font-size:17px; }
+  .spotify img { width:62px; }
+  .track-list a { padding-inline:0; gap:8px; }
+}
+@media (max-height:740px) {
+  .now-strip { position:sticky; bottom:0; z-index:2; min-height:0; padding-block:14px; }
+  .track-list a { scroll-margin-bottom:136px; }
+}
+@media (max-height:540px) and (min-width:681px) {
+  .studio[data-section=music] { --top:48px; }
+  .crates { padding-block:18px; }
+  .crate-titles { padding-block:8px 14px; }
+  .crates h2 { font-size:42px; }
+  .track-list img { width:44px; }
+  .track-list a { min-height:0; padding-block:9px; }
+  .track-list strong { font-size:18px; }
+  .track-list small { font-size:13px; }
+  .now-strip { grid-template-columns:1.2fr 1fr auto; gap:18px; }
+  .timeline-control { grid-area:auto; }
+  .deck-label { display:none; }
+  .vinyl-stage { width:min(95%,69svh); }
+  .pressing { padding-block:10px; }
+}
+
+.browsing .crate-titles h2 { font-size:clamp(28px,3.6vw,62px); }
+.browsing .track-list { max-height:none; }
+.track-list iframe { display:block; }

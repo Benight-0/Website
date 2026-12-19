@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="#29241e">
+  <title>Portable typewriter, ink on paper</title>
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternTransform="rotate(22)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V4" stroke="#30241d" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="rib" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0H3" stroke="#fff5de" stroke-width=".7"/>
+    </pattern>
+    <g id="key">
+      <rect x="-8" y="-4" width="16" height="12" rx="5" stroke-width=".65" stroke="#e1d7c4"/>
+      <ellipse rx="7.5" ry="5.2" fill="#fff5de"/>
+      <ellipse rx="4.8" ry="3.3" fill="none" stroke="#29241e" stroke-width=".7"/>
+      <path d="M-1 0h2" stroke="#29241e" stroke-width="1.6"/>
+    </g>
+    <g id="keyset"><use href="#key" x="0"/><use href="#key" x="19"/><use href="#key" x="38"/><use href="#key" x="57"/><use href="#key" x="76"/><use href="#key" x="95"/><use href="#key" x="114"/><use href="#key" x="133"/><use href="#key" x="152"/><use href="#key" x="171"/><use href="#key" x="190"/></g>
+    <g id="spool">
+      <ellipse rx="34" ry="13"/><ellipse rx="29" ry="10" fill="url(#rib)" stroke="#fff5de"/>
+      <ellipse rx="15" ry="5" stroke="#fff5de"/><ellipse rx="4" ry="2.2" fill="#fff5de"/>
+    </g>
+    <g id="roller">
+      <rect x="-5" y="-10" width="19" height="21" rx="3"/><rect x="-4" y="-9" width="16" height="18" fill="url(#rib)"/>
+      <path d="M13-3H36V3H13Z"/>
+    </g>
+  </defs>
+  <ellipse cx="212" cy="231" rx="166" ry="11" fill="url(#hatch)"/>
+  <path d="M119 90V20Q119 14 112 10L295 8Q303 10 303 16V92" fill="#fff8e7" stroke="#35241d" stroke-width="2"/>
+  <path d="M125 79V22L121 15 295 13M292 31V75" fill="none" stroke="#5f4e39" stroke-width=".8"/>
+  <g stroke="#372b22" fill="none" stroke-dasharray="2 1 4 2 1 2 4 1" stroke-width="1.7">
+    <path d="M143 32h126M143 40H255M143 48h129M143 56h82"/>
+  </g>
+  <use href="#roller" x="40" y="86"/><use href="#roller" transform="translate(380 86) scale(-1 1)"/>
+  <rect x="71" y="70" width="278" height="29" rx="4"/>
+  <path fill="url(#rib)" d="M74 72h272v24H74z"/>
+  <path d="M58 72 27 43 18 47 55 80H80V72Z" stroke="#29241e" stroke-linejoin="round" stroke-width="2"/>
+  <path d="M28 48 58 75H78" fill="none" stroke="#fff5de"/>
+  <path d="M120 74V67L301 65V74Z" fill="#fff5de" stroke="#29241e" stroke-width="1.5"/>
+  <rect x="86" y="75" width="247" height="7" fill="#fff5de"/><path d="M89 79H329" stroke="#29241e" stroke-dasharray="1 3" stroke-width="4"/>
+  <path d="M85 91H336L345 103 355 210Q356 226 344 228H79Q61 228 65 212L75 103Z" stroke="#29241e" stroke-width="3"/>
+  <path d="M80 99 74 139 63 209Q58 227 83 227H335Q360 227 355 210L339 97Z" fill="url(#rib)"/>
+  <path d="M78 122H342L336 97H84Z" stroke="#fff5de" stroke-width="1.5"/>
+  <use href="#spool" x="129" y="107"/><use href="#spool" x="290" y="107"/>
+  <path d="M151 101 210 93 271 101V109H151Z" fill="#933e27" stroke="#211d18" stroke-width="2"/>
+  <path d="M153 111q57 54 114 0Z" fill="#fff5de"/>
+  <g stroke="#29241e" stroke-width="1.6">
+    <path d="M161 110 210 146"/><path d="M165.5 110 210 146"/><path d="M170 110 210 146"/><path d="M174.5 110 210 146"/><path d="M179 110 210 146"/><path d="M183.5 110 210 146"/><path d="M188 110 210 146"/><path d="M192.5 110 210 146"/><path d="M197 110 210 146"/><path d="M201.5 110 210 146"/><path d="M206 110 210 146"/><path d="M210.5 110 210 146"/><path d="M215 110 210 146"/><path d="M219.5 110 210 146"/><path d="M224 110 210 146"/><path d="M228.5 110 210 146"/><path d="M233 110 210 146"/><path d="M237.5 110 210 146"/><path d="M242 110 210 146"/><path d="M246.5 110 210 146"/><path d="M251 110 210 146"/><path d="M255.5 110 210 146"/><path d="M260 110 210 146"/>
+  </g>
+  <path d="M81 123H142Q210 167 278 123H339L342 145H77Z" stroke="#fff5de" stroke-width="1.5"/>
+  <rect x="185" y="138" width="49" height="7" rx="2" fill="#fff5de"/><path d="M189 142h40" stroke="#29241e" stroke-dasharray="2 2" stroke-width="3"/>
+  <path d="M91 148H329L342 217H78Z" stroke="#fff5de" stroke-width="1.5"/>
+  <use href="#keyset" x="111" y="155"/><use href="#keyset" x="118" y="170"/><use href="#keyset" x="110" y="185"/>
+  <use href="#key" x="320" y="185"/><use href="#key" x="99" y="170"/>
+  <rect x="126" y="199" width="166" height="11" rx="3" stroke="#fff5de" stroke-width="1.5"/><path d="M131 202H287M79 222H339" stroke="#fff5de"/>
+  <path d="M76 227H110V234H76ZM310 227H344V234H310Z"/>
+</svg>

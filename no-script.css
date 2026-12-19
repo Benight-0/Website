@@ -1,0 +1,47 @@
+.career[hidden], .studio[hidden] { display:block; }
+.career .layout[hidden] { display:grid; }
+.career main[data-professional][hidden] { display:block; }
+@media(max-width:600px) { .career .layout[hidden] { display:block; } }
+.studio [data-creative][hidden]:target { display:block !important; scroll-margin-top:216px; }
+.stage, .studio .live-only, .studio .deck, .studio .graph-frame, .studio .atlas-heading div { display:none !important; }
+.choices { opacity: 1; pointer-events: auto; }
+.studio:target { --ink-blue:#15356b; --chalk:#f7f7f0; background:var(--ink-blue); }
+.studio:target::before, .construction { display:none; }
+.studio .scrapbook, .studio .draft-sheet { position:relative; height:auto; margin:0; }
+.studio .plate { position:static; height:54svh; width:100%; transform:none; }
+.studio .render-bed { height:54svh; }
+.studio .cutout { height:100%; }
+.studio .notes { display:flex; flex-wrap:wrap; justify-content:center; gap:14px 28px; padding:20px 5% 56px; }
+.studio .notes .study, .studio .caption small { display:none; }
+.studio .notes, .studio .notes .note-link {
+  position:static; margin:0; transform:none; width:auto; height:auto;
+}
+.studio .notes .note-link { text-decoration:underline; font:22px/1.4 var(--type); }
+.studio noscript img { display:block; width:min(100%, 420px); margin:auto; height:auto; }
+.studio noscript p { text-align:center; }
+.studio .letter-study img + img { margin-top:24px; }
+
+/* With no script, the fragment selects the page. Older browsers can
+   still navigate through the document using the same anchors. */
+@supports selector(body:has(:target)) {
+  .career:not(:target) #intro:not(:target),
+  .career .layout:not(:has(:target)),
+  .career main[data-professional][hidden]:not(:target) { display:none; }
+  .entry:has(~ :target), .entry:has(~ [data-page] :target),
+  [data-page][hidden]:not(:target):not(:has(:target)),
+  .studio:has([data-creative]:target) .scrapbook { display:none; }
+  html:has(.career :target) { scroll-padding-top: var(--ribbon-height); }
+}
+.studio:not(.front) .contact-sheet { display:block; }
+.contact-sheet h2 { font:600 38px/1.25 var(--edition); }
+.contact-sheet img { max-width:100%; height:auto; max-height:75vh; }
+.contact-sheet figure { margin:18px 0 36px; }
+.journeys article { padding-left:0; max-width:680px; }
+.studio:has(.game-log:target) { background:#14151a; color:white; }
+.studio:target .creative-header { color:var(--chalk); }
+.studio .listening, .studio .travels { margin:0 auto; }
+.studio .listening noscript { display:block; padding:24px; }
+.studio .listening noscript img { max-width:80%; }
+.studio .sports-desk { align-items:center; text-align:center; }
+.studio .sports-desk img { max-width:82%; }
+.studio .atlas-heading { width:100%; }

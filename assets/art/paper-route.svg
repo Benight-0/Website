@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <title>Paper Route</title>
+  <defs>
+    <path id="arc" d="M34 150A116 116 0 0 1 266 150"/>
+    <path id="reverse" d="M18 150A132 132 0 0 0 282 150"/>
+  </defs>
+  <circle cx="150" cy="150" r="150" fill="#f86143"/>
+  <g fill="#211728" font-family="sans-serif" font-weight="bold" font-size="18" letter-spacing="4" text-anchor="middle">
+    <text><textPath href="#arc" startOffset="50%">PAPER ROUTE</textPath></text>
+    <text><textPath href="#reverse" startOffset="50%">33 ⅓ • SIDE A</textPath></text>
+  </g>
+  <circle cx="150" cy="150" r="104" fill="#ffe638"/>
+  <g fill="#24182b"><path d="m90 73 131 16-38 27 35 23-29 25-16-34-28 7 17-18-45-12Z"/>
+    <path d="m82 198 51-41-2 31 27-18 4 28 56-11-43 32-38-4-3 19-18-21-38 5Z"/>
+  </g>
+  <path fill="#fff9e3" d="m88 80 111 13-34 19-27-10zM83 203l42-29-2 20 22-14-23 24z"/>
+  <circle cx="150" cy="150" r="9" stroke="#ffe638" stroke-width="4" fill="#18171a"/>
+</svg>
